@@ -1,0 +1,13 @@
+{
+    "training_params": {
+        "setup": "MM",
+        "num_steps": 1000000,
+        "seed": 2055474066
+    },
+    "agent_params": {
+        "epsilon": 0.2,
+        "alpha": 1.0,
+        "decay": 0.9999953948404178,
+        "gamma": 0.9
+    }
+}

@@ -1,0 +1,85 @@
+[project]
+name = "minimax-q-learning"
+version = "0.1.0"
+description = "An implementation of minimax Q-learning from \"Markov games as a framework for multi-agent reinforcement learning\" (Michael L. Littman, 1994)."
+authors = [{ name = "nbro" }]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5,<3",
+    "scipy>=1.18,<2",
+    "matplotlib>=3.11,<4",
+]
+
+[tool.poetry]
+packages = [{ include = "minimax_q_learning", from = "src" }]
+
+[build-system]
+requires = ["poetry-core>=2.0,<3"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+black = ">=26.12,<27"
+isort = ">=9.0,<10"
+pylint = ">=4.2,<5"
+mypy = ">=2.4,<3"
+pytest = ">=9.2,<10"
+poethepoet = ">=0.49,<0.50"
+scipy-stubs = ">=1.18,<2"
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["minimax_q_learning"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "tests"]
+# Every function must be fully annotated.
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pylint.main]
+py-version = "3.12"
+# Fail on useless inline suppressions (an informational message otherwise).
+fail-on = ["useless-suppression"]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.basic]
+# Q and V (uppercase) follow the paper's notation; R is a payoff matrix
+# (minimax.py), uppercase like a matrix in maths.
+good-names = ["Q", "V", "R"]
+
+[tool.pylint."messages control"]
+disable = [
+    # TODO comments are intentional.
+    "fixme",
+    # Small abstract base classes (Agent, LearningAgent) are fine.
+    "too-few-public-methods",
+    # SoccerEnv._move() has 6 parameters; grouping them is not worth it.
+    "too-many-arguments",
+    "too-many-positional-arguments",
+    # MinimaxQLearningAgent's attributes (Q, V, pi, alpha, ...) mirror the paper.
+    "too-many-instance-attributes",
+]
+# Report inline "# pylint: disable=..." comments that are no longer needed.
+enable = ["useless-suppression"]
+
+[tool.poe.tasks]
+format = { sequence = ["isort .", "black ."], default_item_type = "cmd", help = "Format the code" }
+format-check = { sequence = ["isort --check-only --diff .", "black --check --diff ."], default_item_type = "cmd", help = "Check formatting" }
+lint = { cmd = "pylint src tests", help = "Lint with pylint" }
+typecheck = { cmd = "mypy", help = "Type-check with mypy" }
+test = { cmd = "pytest", help = "Run the tests" }
+check = { sequence = ["format-check", "lint", "typecheck", "test"], help = "Run all checks (as in CI)" }

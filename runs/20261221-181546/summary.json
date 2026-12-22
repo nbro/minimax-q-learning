@@ -1,0 +1,13 @@
+{
+    "training_seconds": 43.3,
+    "goals": {
+        "A": 87584,
+        "B": 2282
+    },
+    "learners": {
+        "A": {
+            "num_updates": 1000000,
+            "final_alpha": 0.009999999999809233
+        }
+    }
+}

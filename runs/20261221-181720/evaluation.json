@@ -1,0 +1,28 @@
+{
+    "num_steps": 100000,
+    "num_evaluations": 3,
+    "evaluations": [
+        {
+            "wins": 8648,
+            "losses": 36,
+            "draws": 9214
+        },
+        {
+            "wins": 8661,
+            "losses": 34,
+            "draws": 9131
+        },
+        {
+            "wins": 8744,
+            "losses": 29,
+            "draws": 9270
+        }
+    ],
+    "average": {
+        "wins": 8684.333333333334,
+        "losses": 33.0,
+        "draws": 9205.0,
+        "games": 8717.333333333334,
+        "% won": 99.62144386662588
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "os": "Windows 11",
+  "cpu_count": 20,
+  "python": "CPython 3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+}
